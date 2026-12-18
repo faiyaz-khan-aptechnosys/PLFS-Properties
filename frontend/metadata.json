@@ -1,0 +1,6 @@
+{
+  "name": "PLFS Properties",
+  "description": "PLFS Properties — Mumbai property discovery and verified agent connectivity platform for residential, commercial, land, and plot listings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

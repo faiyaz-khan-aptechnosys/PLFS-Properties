@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-plfs-900: #063b1d;
+  --color-plfs-800: #0b4f28;
+  --color-plfs-700: #116636;
+  --color-plfs-600: #15803d;
+  --color-plfs-100: #e8f5ee;
+  --color-plfs-50: #f3f9f6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  .font-display {
+    font-family: var(--font-serif);
+  }
+}
