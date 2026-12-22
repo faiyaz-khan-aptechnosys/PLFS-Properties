@@ -1,6 +1,10 @@
 
 import type { NextConfig } from "next";
 
+const allowedOrigin =
+  process.env.ALLOWED_ORIGINS?.split(",")[0]?.trim() ||
+  "http://localhost:3001";
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -12,7 +16,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Access-Control-Allow-Origin",
-            value: "http://localhost:3001",
+            value: allowedOrigin,
           },
           {
             key: "Access-Control-Allow-Credentials",
