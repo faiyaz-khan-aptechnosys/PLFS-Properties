@@ -1,9 +1,16 @@
 
 import { NextResponse, connection } from "next/server";
-import { isValidObjectId } from "mongoose";
+import { isValidObjectId, Types } from "mongoose";
 
 import { connectDB } from "@/lib/db";
 import Property from "@/models/Property";
+
+interface PopulatedAgent {
+  _id: Types.ObjectId;
+  name: string;
+  role: string;
+  agentApprovalStatus: string;
+}
 
 export async function GET(
   _request: Request,
@@ -14,7 +21,6 @@ export async function GET(
 
     const { id } = await params;
 
-    // Validate MongoDB ObjectId
     if (!isValidObjectId(id)) {
       return NextResponse.json(
         {
@@ -27,7 +33,6 @@ export async function GET(
 
     await connectDB();
 
-    // Fetch published property with public fields only
     const property = await Property.findOne({
       _id: id,
       status: "published",
@@ -47,9 +52,20 @@ export async function GET(
         "bedrooms",
         "bathrooms",
         "imageUrls",
+        "agent",
         "createdAt",
         "updatedAt",
       ].join(" "))
+      .populate<{
+        agent: PopulatedAgent | null;
+      }>({
+        path: "agent",
+        select: "name role agentApprovalStatus",
+        match: {
+          role: "agent",
+          status: "active",
+        },
+      })
       .lean();
 
     if (!property) {
@@ -62,11 +78,28 @@ export async function GET(
       );
     }
 
+    const agent = property.agent;
+
+    const publicProperty = {
+      ...property,
+
+      agent: agent
+        ? {
+            id: String(agent._id),
+            name: agent.name,
+            agencyName: "PLFS Properties",
+            city: property.city,
+            verified:
+              agent.agentApprovalStatus === "approved",
+          }
+        : null,
+    };
+
     return NextResponse.json(
       {
         success: true,
         message: "Property details fetched successfully.",
-        property,
+        property: publicProperty,
       },
       { status: 200 }
     );
