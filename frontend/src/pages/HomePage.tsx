@@ -215,7 +215,7 @@ export function HomePage({ navigate }: { navigate: (path: string) => void }) {
 
     apiRequest<PlansApiResponse>('/api/plans')
       .then((res) => {
-        if (!cancelled) setPlans(normalizePlans(res).slice(0, 2));
+        if (!cancelled) setPlans(normalizePlans(res));
       })
       .catch(() => {
         if (!cancelled) setPlans([]);
@@ -521,7 +521,7 @@ export function HomePage({ navigate }: { navigate: (path: string) => void }) {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {(plans.length
             ? plans
             : [
